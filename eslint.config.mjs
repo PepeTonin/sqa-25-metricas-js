@@ -4,7 +4,7 @@ import tsPlugin from "@typescript-eslint/eslint-plugin";
 
 export default [
   {
-    ignores: ["dist/*"]
+    ignores: ["dist/*"],
   },
   {
     files: ["**/*.js"],
@@ -15,7 +15,7 @@ export default [
     rules: js.configs.recommended.rules,
   },
   {
-    files: ["**/*.ts"],
+    files: ["src/**/*.ts", "src/__tests__/**/*.ts"],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 2020,
@@ -26,8 +26,27 @@ export default [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      // Métricas de complexidade
       complexity: ["error", 6],
-      "@typescript-eslint/no-explicit-any": "warn",
+      "max-lines-per-function": ["warn", 50],
+      "max-params": ["warn", 4],
+      "max-depth": ["warn", 4],
+      "max-lines": ["warn", 300],
+      "max-statements": ["warn", 20],
+
+      // Qualidade de código
+      "@typescript-eslint/no-explicit-any": "off",
+      "prefer-const": "error",
+      "no-var": "error",
+      "no-unused-vars": "warn",
+      "no-console": "warn",
+
+      // Boas práticas
+      eqeqeq: ["error", "always"],
+      curly: ["error", "all"],
+      "no-eval": "error",
+      "no-implied-eval": "error",
+      "no-new-func": "error",
     },
   },
 ];

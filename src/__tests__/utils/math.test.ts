@@ -1,4 +1,4 @@
-import { add, div, complicated } from '../math';
+import { add, div, complicated } from '../../utils/math';
 
 test('add basic', () => {
   expect(add(1,2)).toBe(3);

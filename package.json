@@ -7,9 +7,7 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "lint": "eslint . --ext .ts,.js",
-    "plato": "npm run build && npx plato -r -d plato-report dist",
-    "stryker:init": "npx stryker init",
-    "stryker": "npx stryker run"
+    "plato": "npm run build && npx plato -r -d plato-report dist"
   },
   "keywords": [],
   "author": "",

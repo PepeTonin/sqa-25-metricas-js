@@ -2,7 +2,7 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  roots: ['<rootDir>/src', '<rootDir>/src/tests'],
+  roots: ['<rootDir>/src', '<rootDir>/src/__tests__'],
   testMatch: ['**/?(*.)+(spec|test).ts'],
   collectCoverage: true,
   coverageDirectory: 'coverage',
